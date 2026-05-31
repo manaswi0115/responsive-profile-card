@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Modern Student Profile Cards</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+      min-height: 100vh;
+      padding: 50px 20px;
+      color: white;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .header h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      color: #cbd5e1;
+      font-size: 18px;
+    }
+
+    /* GRID */
+    .container {
+      max-width: 1400px;
+      margin: auto;
+
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 35px;
+    }
+
+    /* CARD */
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+
+      border-radius: 25px;
+      overflow: hidden;
+
+      transition: 0.4s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* TOP */
+    .top {
+      height: 130px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      position: relative;
+    }
+
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 5px solid white;
+      object-fit: cover;
+
+      position: absolute;
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 80px 25px 30px;
+      text-align: center;
+    }
+
+    .content h2 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .course {
+      color: #93c5fd;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .college {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .about {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    /* SKILLS */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .skills span {
+      background: rgba(255, 255, 255, 0.1);
+      color: #93c5fd;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .skills span:hover {
+      background: #2563eb;
+      color: white;
+      transform: scale(1.08);
+      cursor: pointer;
+    }
+
+    /* PROJECTS */
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .projects a {
+      text-decoration: none;
+    }
+
+    .projects button {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 25px;
+
+      background: linear-gradient(to right, #7c3aed, #2563eb);
+      color: white;
+
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .projects button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
+    }
+
+    /* INFO */
+    .info {
+      text-align: left;
+      margin-bottom: 22px;
+    }
+
+    .info p {
+      margin: 10px 0;
+      color: #e2e8f0;
+      font-size: 14px;
+    }
+
+    .info i {
+      color: #60a5fa;
+      margin-right: 10px;
+    }
+
+    /* SOCIAL */
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .social-icons a {
+      width: 45px;
+      height: 45px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+      text-decoration: none;
+
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 18px;
+
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      background: #2563eb;
+      transform: translateY(-5px) rotate(5deg);
+    }
+
+    /* BUTTONS */
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .contact-btn {
+      background: linear-gradient(to right, #2563eb, #3b82f6);
+      color: white;
+    }
+
+    .portfolio-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* MOBILE */
+    @media(max-width:768px) {
+
+      .header h1 {
+        font-size: 34px;
+      }
+
+      .header p {
+        font-size: 15px;
+      }
+
+      .container {
+        gap: 25px;
+      }
+    }
+
+    @media(max-width:480px) {
+
+      body {
+        padding: 25px 12px;
+      }
+
+      .header h1 {
+        font-size: 28px;
+      }
+
+      .content {
+        padding: 80px 18px 25px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .projects button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Student Developer Profiles</h1>
+    <p>Responsive Student Card UI using Flexbox, Grid & Media Queries</p>
+  </div>
+
+  <!-- CONTAINER -->
+  <div class="container">
+
+    <!-- CARD 1 -->
+    <div class="card">
+
+      <div class="top">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg"
+          class="profile-img">
+      </div>
+
+      <div class="content">
+
+        <h2>Anjali Sharma</h2>
+
+        <p class="course">Full Stack Developer</p>
+
+        <p class="college">IIT Mumbai</p>
+
+        <p class="about">
+          Passionate full stack developer skilled in React,
+          Node.js and responsive UI design.
+        </p>
+
+        <div class="skills">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>React</span>
+          <span>Node.js</span>
+        </div>
+
+        <div class="projects">
+          <a href="https://github.com/" target="_blank">
+            <button>Portfolio Site</button>
+          </a>
+
+          <a href="https://github.com/" target="_blank">
+            <button>E-Commerce App</button>
+          </a>
+        </div>
+
+        <div class="info">
+          <p><i class="fa-solid fa-envelope"></i> anjali@gmail.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> Mumbai, India</p>
+          <p><i class="fa-solid fa-phone"></i> +91 9876543210</p>
+        </div>
+
+        <div class="social-icons">
+
+          <a href="https://linkedin.com" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+
+          <a href="https://github.com" target="_blank">
+            <i class="fab fa-github"></i>
+          </a>
+
+          <a href="https://instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="https://google.com" target="_blank">
+            <i class="fa-solid fa-globe"></i>
+          </a>
+
+        </div>
+
+        <div class="buttons">
+
+          <a href="mailto:anjali@gmail.com"
+            class="btn contact-btn">
+            Contact
+          </a>
+
+          <a href="https://github.com"
+            target="_blank"
+            class="btn portfolio-btn">
+            Portfolio
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+
+      <div class="top">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg"
+          class="profile-img">
+      </div>
+
+      <div class="content">
+
+        <h2>Rahul Verma</h2>
+
+        <p class="course">Android Developer</p>
+
+        <p class="college">NIT Nagpur</p>
+
+        <p class="about">
+          Android app developer with expertise in Kotlin,
+          Firebase and mobile UI design.
+        </p>
+
+        <div class="skills">
+          <span>Kotlin</span>
+          <span>Java</span>
+          <span>Firebase</span>
+          <span>XML</span>
+        </div>
+
+        <div class="projects">
+          <a href="https://github.com/" target="_blank">
+            <button>Weather App</button>
+          </a>
+
+          <a href="https://github.com/" target="_blank">
+            <button>Chat App</button>
+          </a>
+        </div>
+
+        <div class="info">
+          <p><i class="fa-solid fa-envelope"></i> rahul@gmail.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> Nagpur, India</p>
+          <p><i class="fa-solid fa-phone"></i> +91 9988776655</p>
+        </div>
+
+        <div class="social-icons">
+
+          <a href="https://linkedin.com" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+
+          <a href="https://github.com" target="_blank">
+            <i class="fab fa-github"></i>
+          </a>
+
+          <a href="https://instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="https://google.com" target="_blank">
+            <i class="fa-solid fa-globe"></i>
+          </a>
+
+        </div>
+
+        <div class="buttons">
+
+          <a href="mailto:rahul@gmail.com"
+            class="btn contact-btn">
+            Contact
+          </a>
+
+          <a href="https://github.com"
+            target="_blank"
+            class="btn portfolio-btn">
+            Portfolio
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+
+      <div class="top">
+        <img src="https://randomuser.me/api/portraits/women/65.jpg"
+          class="profile-img">
+      </div>
+
+      <div class="content">
+
+        <h2>Priya Patel</h2>
+
+        <p class="course">UI/UX Designer</p>
+
+        <p class="college">Delhi University</p>
+
+        <p class="about">
+          Creative designer focused on modern responsive
+          interfaces and user-friendly experiences.
+        </p>
+
+        <div class="skills">
+          <span>Figma</span>
+          <span>Adobe XD</span>
+          <span>Photoshop</span>
+          <span>Canva</span>
+        </div>
+
+        <div class="projects">
+          <a href="https://github.com/" target="_blank">
+            <button>Travel UI</button>
+          </a>
+
+          <a href="https://github.com/" target="_blank">
+            <button>Food App UI</button>
+          </a>
+        </div>
+
+        <div class="info">
+          <p><i class="fa-solid fa-envelope"></i> priya@gmail.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> Delhi, India</p>
+          <p><i class="fa-solid fa-phone"></i> +91 9123456780</p>
+        </div>
+
+        <div class="social-icons">
+
+          <a href="https://linkedin.com" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+
+          <a href="https://github.com" target="_blank">
+            <i class="fab fa-github"></i>
+          </a>
+
+          <a href="https://instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="https://google.com" target="_blank">
+            <i class="fa-solid fa-globe"></i>
+          </a>
+
+        </div>
+
+        <div class="buttons">
+
+          <a href="mailto:priya@gmail.com"
+            class="btn contact-btn">
+            Contact
+          </a>
+
+          <a href="https://github.com"
+            target="_blank"
+            class="btn portfolio-btn">
+            Portfolio
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="card">
+
+      <div class="top">
+        <img src="https://randomuser.me/api/portraits/men/75.jpg"
+          class="profile-img">
+      </div>
+
+      <div class="content">
+
+        <h2>Arjun Mehta</h2>
+
+        <p class="course">Data Scientist</p>
+
+        <p class="college">Pune University</p>
+
+        <p class="about">
+          Data science enthusiast skilled in Python,
+          machine learning and AI model development.
+        </p>
+
+        <div class="skills">
+          <span>Python</span>
+          <span>Pandas</span>
+          <span>Machine Learning</span>
+          <span>SQL</span>
+        </div>
+
+        <div class="projects">
+          <a href="https://github.com/" target="_blank">
+            <button>AI Chatbot</button>
+          </a>
+
+          <a href="https://github.com/" target="_blank">
+            <button>Prediction Model</button>
+          </a>
+        </div>
+
+        <div class="info">
+          <p><i class="fa-solid fa-envelope"></i> arjun@gmail.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> Pune, India</p>
+          <p><i class="fa-solid fa-phone"></i> +91 9090909090</p>
+        </div>
+
+        <div class="social-icons">
+
+          <a href="https://linkedin.com" target="_blank">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+
+          <a href="https://github.com" target="_blank">
+            <i class="fab fa-github"></i>
+          </a>
+
+          <a href="https://instagram.com" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="https://google.com" target="_blank">
+            <i class="fa-solid fa-globe"></i>
+          </a>
+
+        </div>
+
+        <div class="buttons">
+
+          <a href="mailto:arjun@gmail.com"
+            class="btn contact-btn">
+            Contact
+          </a>
+
+          <a href="https://github.com"
+            target="_blank"
+            class="btn portfolio-btn">
+            Portfolio
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</body>
+
+</html>
